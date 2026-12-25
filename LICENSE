@@ -1,0 +1,7 @@
+Dual license notice (matching Physics Commons submission terms):
+
+- Source code (solve_fixed.cpp.gz, verify.py, verify.sh): Apache License, Version 2.0
+  (http://www.apache.org/licenses/LICENSE-2.0)
+- Documentation, proofs, logs, manifests, and data (README.md, proof.md, log.md,
+  summary.json, check_output.txt, manifests/*, archive/*): Creative Commons Attribution
+  4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/)

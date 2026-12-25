@@ -1,0 +1,55 @@
+{
+  "id": "PC-005310",
+  "no": 5310,
+  "title": "Lattice-QCD prediction of direct CP violation in charged kaon decays to three pions",
+  "summary": "Can lattice calculations of the strong force predict how charged kaon decays into three pions differ from their antiparticle versions?",
+  "statement": "Use lattice QCD to predict direct CP violation in charged-kaon decays to π±π⁺π⁻ and π±π⁰π⁰. Work first in isospin-symmetric QCD with light and strange masses tuned to the physical isospin-symmetric point, electromagnetism off, and the Standard Model ΔS=1 effective weak Hamiltonian. Determine the finite-volume K→3π weak matrix elements and the required I=1 and I=2 three-pion scattering inputs. Use a three-body finite-volume decay relation and infinite-volume rescattering equations to obtain the CP-even and CP-odd decay amplitudes over the physical Dalitz plot. Predict the charge-conjugate differences of the linear slopes of the squared amplitudes in the invariant mass squared of the identical-pion pair, with controlled uncertainties.",
+  "field": "high_energy",
+  "sub": "beyond-the-standard-model",
+  "also": [
+    "nuclear"
+  ],
+  "tags": [
+    "lattice QCD",
+    "kaon decays",
+    "K to 3 pi",
+    "CP violation",
+    "three-body Lellouch-Luscher formalism",
+    "flavor physics"
+  ],
+  "type": "computational_prediction",
+  "status": "open",
+  "recently_solved": false,
+  "year": 2021,
+  "evidence": "E3",
+  "tier": "research_frontier",
+  "checked": "2026-12-01",
+  "sources": [
+    {
+      "title": "Decay amplitudes to three hadrons from finite-volume matrix elements",
+      "venue": "Journal of High Energy Physics 04 (2021) 113",
+      "year": 2021,
+      "url": "https://arxiv.org/abs/2101.10246",
+      "role": "posed"
+    },
+    {
+      "venue": "PoS LATTICE2025 021",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2601.04147",
+      "role": "restated as open"
+    }
+  ],
+  "verification": "expert",
+  "settled": [
+    {
+      "text": "Müller, Pang, Rusetsky, and Wu (2023) generalize the three-particle Lellouch-Lüscher K -> 3 pi formalism to moving frames without performing a lattice simulation.",
+      "url": "https://arxiv.org/abs/2211.10126",
+      "locator": ""
+    },
+    {
+      "text": "Dawid et al. (Phys. Rev. Lett. 135, 021903, 2025) determine physical-quark-mass three-pion scattering amplitudes at maximal isospin, providing a benchmark step toward physical three-pion rescattering inputs.",
+      "url": "https://arxiv.org/abs/2502.14348",
+      "locator": ""
+    }
+  ]
+}

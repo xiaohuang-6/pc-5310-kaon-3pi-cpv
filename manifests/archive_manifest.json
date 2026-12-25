@@ -1,0 +1,45 @@
+{
+  "files": {
+    "README.md": {
+      "sha256_repo": "fdbecb81bf1cbdb398ddf9f8ff7d3781971510bf86b68321e3e8c745e021d5d6",
+      "size_repo": 814
+    },
+    "problem.json": {
+      "sha256_repo": "c9c899c46d160e07bd7df19784ddf41d4980d5fc76908fc63ad14e16a11d8dc8",
+      "size_repo": 2545
+    },
+    "results_0.json.gz": {
+      "sha256_repo": "f2cc1c53e9df3bc9ad5327638b81567b832b445bffeaf6c803ed123b3b9ffa61",
+      "sha256_uncompressed": "3c07471241c45d95c320e9b401898843ff2751988b81471a09f9ab8c86dbdd47",
+      "size_repo": 395812,
+      "size_uncompressed": 1005941
+    },
+    "results_1.json.gz": {
+      "sha256_repo": "0422e15cc661ae60e9686f79d37520cf1d7768645ba97e73420e20ebef192181",
+      "sha256_uncompressed": "334735294d64b2579a9217d76b25824706c698957b61ecde1b163e70ef6e01fd",
+      "size_repo": 395148,
+      "size_uncompressed": 1001639
+    },
+    "results_2.json.gz": {
+      "sha256_repo": "d53517a3121e0605f7b75b9e6c4e4ce3948e7d1c9fdd2c985f99c34d3f8db335",
+      "sha256_uncompressed": "99607e1f323ba0fe1dfed2b87d95ccc51ec7a969ab5c1bc6a807f4223f616d12",
+      "size_repo": 396687,
+      "size_uncompressed": 1000824
+    },
+    "results_3.json.gz": {
+      "sha256_repo": "908f69058593bd8c859c066213887b3dc600fc8e4e89a449c295c1aa05fb9c2d",
+      "sha256_uncompressed": "8bcd43034930b36a571914dc444e6289635993cd63bf677ded03c68aa5693242",
+      "size_repo": 396053,
+      "size_uncompressed": 997516
+    },
+    "solve.cpp": {
+      "sha256_repo": "4200b905eb1459839dfaa92bf04973b673102c8443c4fc1bb9eb138093ced71d",
+      "size_repo": 1904
+    },
+    "stage.txt": {
+      "sha256_repo": "f002764ce6cf7c18b28a5d18d8d10a9879b3b06b34f5199461bf0d5d23f3996e",
+      "size_repo": 21
+    }
+  },
+  "problem": "PC-005310"
+}

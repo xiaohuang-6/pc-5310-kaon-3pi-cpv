@@ -1,0 +1,22 @@
+{
+  "files": {
+    "LICENSE": "9494d8aa25cc8968e751d19e94be3390c040d98a94b0afe5bbed152c7078a8c6",
+    "README.md": "7bcd409a7bd9aa80a87b86d3cffbdfc5931db3e00783fcdb03de24134eda6dd8",
+    "archive/README.md": "fdbecb81bf1cbdb398ddf9f8ff7d3781971510bf86b68321e3e8c745e021d5d6",
+    "archive/problem.json": "c9c899c46d160e07bd7df19784ddf41d4980d5fc76908fc63ad14e16a11d8dc8",
+    "archive/results_0.json.gz": "f2cc1c53e9df3bc9ad5327638b81567b832b445bffeaf6c803ed123b3b9ffa61",
+    "archive/results_1.json.gz": "0422e15cc661ae60e9686f79d37520cf1d7768645ba97e73420e20ebef192181",
+    "archive/results_2.json.gz": "d53517a3121e0605f7b75b9e6c4e4ce3948e7d1c9fdd2c985f99c34d3f8db335",
+    "archive/results_3.json.gz": "908f69058593bd8c859c066213887b3dc600fc8e4e89a449c295c1aa05fb9c2d",
+    "archive/solve.cpp": "4200b905eb1459839dfaa92bf04973b673102c8443c4fc1bb9eb138093ced71d",
+    "archive/stage.txt": "f002764ce6cf7c18b28a5d18d8d10a9879b3b06b34f5199461bf0d5d23f3996e",
+    "log.md": "8b6d89bc517bc81204d04bd48eb3422f5845357e897dc86ce396f2fcbf99c1f8",
+    "manifests/archive_manifest.json": "6d9f38689b66ec89e78ff097c31f8125ae485220988d38bef8e4d8a1a4db5b04",
+    "proof.md": "aa1c315c0aed7128d5b8c25dd6408e8f35e8bcff7d951a02d4d003f4d46e66be",
+    "solve_fixed.cpp.gz": "5f1ec693099ed33e477e6e89126799cf5720f24e1ac5766d504e5f13a110f930",
+    "summary.json": "8faca760ac780fa5e40213fbab6922ad15a6c3491afd5b3d2ab50116a5bc142d",
+    "verify.py": "4b8093291cf7cf078056400c62725e5d031c695c92a590baba9e17d761159990",
+    "verify.sh": "92bccb45f857e48f1c4a182024a49f2fa72092eba96c9061cb69d2cf6f380914"
+  },
+  "problem": "PC-005310"
+}
