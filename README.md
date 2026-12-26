@@ -49,7 +49,7 @@
 - `solve_fixed.cpp.gz` — repaired, warning-free (`-Wall -Wextra -Werror`) C++17+OpenMP solver (all 4 modules).
 - `summary.json` — deterministic JSON output from `./solve_fixed --mode all`.
 - `proof.md` — full mathematical derivations, forensic audit, convention table, and exact numerical tables.
-- `verify.py` — pure-stdlib Python 3 verifier (7 check groups + 14 adversarial tamper tests).
+- `verify.py` — pure-stdlib Python 3 verifier (7 check groups + 15 adversarial tamper tests).
 - `verify.sh` — end-to-end deterministic reproduction & verification script.
 - `check_output.txt` — captured stdout of `PYTHONDONTWRITEBYTECODE=1 bash verify.sh`.
 - `manifests/archive_manifest.json`, `manifests/sha256_manifest.json` — SHA-256 digests.
@@ -64,7 +64,7 @@
 PYTHONDONTWRITEBYTECODE=1 bash verify.sh
 ```
 
-`verify.sh` decompresses `solve_fixed.cpp.gz`, compiles it with `g++ -O3 -std=c++17 -Wall -Wextra -Werror -fopenmp`, runs `--mode all`, checks byte-identical equality against `summary.json`, executes `verify.py` (including all 14 tamper tests), and checks `PYC_COUNT=0`. Two consecutive runs produce byte-identical stdout matching `check_output.txt`.
+`verify.sh` decompresses `solve_fixed.cpp.gz`, compiles it with `g++ -O3 -std=c++17 -Wall -Wextra -Werror -fopenmp`, runs `--mode all`, checks byte-identical equality against `summary.json`, executes `verify.py` (including all 15 tamper tests), and checks `PYC_COUNT=0`. Two consecutive runs produce byte-identical stdout matching `check_output.txt`.
 
 ---
 

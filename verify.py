@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Pure-stdlib verifier and 14-case tamper suite for PC-005310.
+"""Pure-stdlib verifier and 15-case tamper suite for PC-005310.
 
 Verifies:
   1. Archive provenance & SHA-256 manifests (archive/solve.cpp, results_0..3.json.gz)
   2. Exact closed-form Gaussian variance law across ALL 32,768 archive rows + replay match
   3. Theorem 3: Gauss-Markov BLUE inequality, MMSE bound, offset floor, MC cross-check, SM scaling
   4. Theorem 1: Charge-1 3pi isospin matrix R_1 orthogonality, S_3 irreps, Eqs. (3.30)-(3.31)
-  5. Theorem 2: Exact GPS03 LO ChPT formulas, pure-octet -2 ratio, no-go tests, sin(Delta delta)
+  5. Theorem 2: Exact GPS03 LO ChPT formulas, pure-octet -2 ratio, no-go tests, sin(Delta delta),
+                and two-component linear-slope formula vs exact g+/g- with both d0, d1 nonzero
   6. Theorem 4: Relativistic 3-body integral equation G=0 control, optical theorem, bound-state
                 control, E250 FV spectrum, plus independent Python GL solve at N=24
-  7. 14 adversarial tamper tests (each must raise/fail strictly)
+  7. 15 adversarial tamper tests (each must raise/fail strictly)
 
 Zero external dependencies; deterministic stdout (no timestamps, PIDs, or paths).
 SPDX-License-Identifier: Apache-2.0
@@ -402,7 +403,33 @@ def check_theorem1(summary: dict, R1: list[list[float]]) -> dict:
     return {"R1_orth_err": orth}
 
 
-def check_theorem2(summary: dict) -> dict:
+def two_comp_ag_exact(
+    c0: float, d0: float, del0: float, del0p: float, phi0: float,
+    c1: float, d1: float, del1: float, del1p: float, phi1: float,
+) -> float:
+    def g(sgn: float) -> float:
+        a0 = c0 * cmath.exp(1j * del0) + d0 * cmath.exp(1j * (del0p + sgn * phi0))
+        a1 = c1 * cmath.exp(1j * del1) + d1 * cmath.exp(1j * (del1p + sgn * phi1))
+        return 2.0 * (a0.conjugate() * a1).real / (a0.real * a0.real + a0.imag * a0.imag)
+    gp, gm = g(+1.0), g(-1.0)
+    return (gp - gm) / (gp + gm)
+
+
+def two_comp_ag_first_order(
+    c0: float, d0: float, del0: float, del0p: float, phi0: float,
+    c1: float, d1: float, del1: float, del1p: float, phi1: float,
+    d0_term_sign: float = +1.0,
+) -> float:
+    # Exact first-order Theorem 2 Part 1 formula (d0_term_sign=+1.0):
+    #   [-(d1/c1) sin(del1'-del0) sin(phi1) + (d0/c0) sin(del1+del0'-2 del0) sin(phi0)] / cos(del1-del0)
+    # Using sin(del1+del0'-2 del0) = sin(del1-del0') + 2 cos(del1-del0) sin(del0'-del0).
+    t1 = -(d1 / c1) * math.sin(del1p - del0) * math.sin(phi1)
+    t0 = d0_term_sign * (d0 / c0) * math.sin(del1 - del0p) * math.sin(phi0)
+    t2 = 2.0 * (d0 / c0) * math.cos(del1 - del0) * math.sin(del0p - del0) * math.sin(phi0)
+    return (t1 + t0 + t2) / math.cos(del1 - del0)
+
+
+def check_theorem2(summary: dict, d0_term_sign: float = +1.0) -> dict:
     ch = summary["chpt_and_isospin"]
     mK, mpi, F0 = ch["mK_MeV"], ch["mpi_MeV"], ch["F0_MeV"]
     reG8, G27, im_tau = ch["reG8"], ch["G27"], ch["im_tau"]
@@ -438,11 +465,44 @@ def check_theorem2(summary: dict) -> dict:
             raise AssertionError(f"no-go violated for {k}: {ch[k]}")
     if ch["strong_phase_sin_fit_err"] > 1e-5:
         raise AssertionError(f"sin(Delta delta) law error too large: {ch['strong_phase_sin_fit_err']}")
+    # Two-component first-order Theorem 2 Part 1 test with BOTH d0 != 0 and d1 != 0
+    # (a) Common-factor exact cancellation: del0'=del0, del1'=del1, d0/c0=d1/c1=r, phi0=phi1=phi => A_g = 0
+    r_cf = 1e-4
+    cf_exact = abs(two_comp_ag_exact(1.0, r_cf, 0.2, 0.2, 0.7, 0.5, 0.5 * r_cf, 0.9, 0.9, 0.7))
+    cf_approx = abs(two_comp_ag_first_order(1.0, r_cf, 0.2, 0.2, 0.7, 0.5, 0.5 * r_cf, 0.9, 0.9, 0.7, d0_term_sign=d0_term_sign))
+    if cf_exact > 1e-14 or cf_approx > 1e-14:
+        raise AssertionError(f"common-factor cancellation failed: exact={cf_exact}, approx={cf_approx}")
+    # (b) General asymmetric case with both d0 and d1 nonzero: check exact equivalence to compact form
+    #     and O(d) relative accuracy vs exact g+/g- across eps in {1e-3, 1e-5, 1e-7}
+    max_two_comp_rel = 0.0
+    max_compact_diff = 0.0
+    for eps, tol in [(1e-3, 5e-3), (1e-5, 5e-5), (1e-7, 5e-7)]:
+        args = (1.2, 0.7 * eps, 0.2, 0.65, 0.5, -0.4, 0.3 * eps, 0.9, 1.4, 1.1)
+        ag_ex = two_comp_ag_exact(*args)
+        ag_fo = two_comp_ag_first_order(*args, d0_term_sign=d0_term_sign)
+        c0, d0, del0, del0p, phi0, c1, d1, del1, del1p, phi1 = args
+        ag_compact = (
+            -(d1 / c1) * math.sin(del1p - del0) * math.sin(phi1)
+            + (d0 / c0) * math.sin(del1 + del0p - 2.0 * del0) * math.sin(phi0)
+        ) / math.cos(del1 - del0)
+        max_compact_diff = max(max_compact_diff, abs(ag_fo - ag_compact) / abs(ag_compact))
+        rel = abs(ag_ex - ag_fo) / abs(ag_ex)
+        if rel > tol:
+            raise AssertionError(f"two-component formula mismatch at eps={eps}: rel={rel} > tol={tol}")
+        max_two_comp_rel = max(max_two_comp_rel, rel)
+    if max_compact_diff > 1e-14:
+        raise AssertionError(f"expanded vs compact two-component formula mismatch: {max_compact_diff}")
     # Large-Nc sanity check
     dgC_nc = cBC_ref * (1.9 * im_tau) + DC_ref * (-2.9 * im_tau)
     if abs(ch["dgC_largeNc"] - dgC_nc) > 1e-15:
         raise AssertionError("dgC_largeNc mismatch")
-    return {"c_BC": round(cBC_ref, 6), "c_BN": round(cBN_ref, 6), "dgC_largeNc": round(dgC_nc, 9)}
+    return {
+        "c_BC": round(cBC_ref, 6),
+        "c_BN": round(cBN_ref, 6),
+        "dgC_largeNc": round(dgC_nc, 9),
+        "two_comp_d0d1_max_rel": round(max_two_comp_rel, 6),
+        "two_comp_compact_rel_diff": round(max_compact_diff, 16),
+    }
 
 
 def check_theorem4(summary: dict) -> dict:
@@ -606,6 +666,11 @@ def run_tamper_tests(summary: dict, arch_manifest: dict, archive_blobs: dict[str
         check_theorem4(s)
     expect_fail("T14_corrupt_e250_fv_level", t14)
 
+    # T15: flip sign of d0 cross-term in Theorem 2 Part 1 (reproduces pre-revision typo)
+    def t15():
+        check_theorem2(summary, d0_term_sign=-1.0)
+    expect_fail("T15_flip_thm2_d0_term_sign", t15)
+
     return results
 
 
@@ -651,7 +716,7 @@ def main() -> int:
     print("CHECK_PASS repo_sha256_manifest", json.dumps(r_repo, sort_keys=True))
     for line in tampers:
         print(line)
-    print(f"TAMPER_SUMMARY caught={len(tampers)}/14")
+    print(f"TAMPER_SUMMARY caught={len(tampers)}/15")
     print("VERDICT PASS PC-005310")
     return 0
 

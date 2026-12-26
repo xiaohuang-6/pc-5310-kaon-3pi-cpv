@@ -3,7 +3,7 @@ CHECK_PASS archive_manifest {"files_checked": 8}
 CHECK_PASS archive_and_replay {"max_replay_rel_err": 4.9e-11, "replay_rows": 128, "total_rows": 32768, "z_scores": {"t0": {"zp_mean": -0.00934, "zp_std": 1.0086, "zr_mean": -0.01536, "zr_std": 1.00665}, "t1": {"zp_mean": -0.01211, "zp_std": 0.99389, "zr_mean": -0.00507, "zr_std": 0.99658}, "t2": {"zp_mean": 0.01819, "zp_std": 1.00171, "zr_mean": 0.01462, "zr_std": 1.00525}, "t3": {"zp_mean": 0.00494, "zp_std": 0.99814, "zr_mean": 0.00938, "zr_std": 0.99558}}}
 CHECK_PASS theorem3_gauss_markov_and_floor {"max_constraint_err": 1.3322676295501878e-13, "max_mc_var_rel_err": 0.00495, "small_d_limit_spread": 0.00938}
 CHECK_PASS theorem1_R1_isospin_algebra {"R1_orth_err": 2.220446049250313e-16}
-CHECK_PASS theorem2_chpt_and_cpv_nogo {"c_BC": 0.011648, "c_BN": -0.004956, "dgC_largeNc": -1.5435e-05}
+CHECK_PASS theorem2_chpt_and_cpv_nogo {"c_BC": 0.011648, "c_BN": -0.004956, "dgC_largeNc": -1.5435e-05, "two_comp_compact_rel_diff": 1e-16, "two_comp_d0d1_max_rel": 0.000388}
 CHECK_PASS theorem4_fsi3_unitarity_and_e250 {"dphase_k0_rad": 0.55664, "max_opt_err": 0.00245, "py_vs_cpp_F3_rel_err": 0.0}
 CHECK_PASS repo_sha256_manifest {"files_verified": 17}
 TAMPER_CAUGHT T01_flip_archive_row_value
@@ -20,7 +20,8 @@ TAMPER_CAUGHT T11_violate_nogo_iso_truncation
 TAMPER_CAUGHT T12_violate_fsi3_unitarity
 TAMPER_CAUGHT T13_wrong_G0_analytic_control
 TAMPER_CAUGHT T14_corrupt_e250_fv_level
-TAMPER_SUMMARY caught=14/14
+TAMPER_CAUGHT T15_flip_thm2_d0_term_sign
+TAMPER_SUMMARY caught=15/15
 VERDICT PASS PC-005310
 PYC_COUNT=0
 VERIFY_SH_PASS
